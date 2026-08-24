@@ -5,7 +5,7 @@ $tipoMensagem = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // Recebendo os dados enviados pelo formulário
+    
     $nome = trim($_POST["txtNome"] ?? "");
     $valorCompra = floatval($_POST["txtValorCompra"] ?? 0);
     $formaPagamento = $_POST["cmbPag"] ?? "";
@@ -14,21 +14,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $percentualDesconto = 0;
     $formaPagamentoTexto = "";
 
-    // Validação dos dados
     if ($nome == "" || $valorCompra <= 0 || $formaPagamento == "") {
 
         $mensagem = "Por favor, preencha todos os campos corretamente.";
         $tipoMensagem = "erro";
 
     } else {
-
-        /*
-         * Definição do desconto de acordo com a forma de pagamento.
-         *
-         * Depósito: 10%
-         * Boleto: 8%
-         * Cartão de crédito: 0%
-         */
 
         if ($formaPagamento == "deposito") {
 
@@ -54,13 +45,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $tipoMensagem = "erro";
         }
 
-        // Se a forma de pagamento for válida
+   
         if ($formaPagamentoTexto != "") {
 
-            // Calcula o valor final após o desconto
             $valorFinal = $valorCompra - $desconto;
 
-            // Formata os valores para duas casas decimais
             $valorCompraFormatado = number_format(
                 $valorCompra,
                 2,
@@ -550,9 +539,5 @@ Dessa forma, a lógica do programa passa a respeitar
 corretamente as regras da promoção e o usuário recebe uma
 mensagem clara contendo o valor original, o desconto aplicado
 e o valor final da compra.
-
-===========================================================
-FIM DO COMENTÁRIO REFLEXIVO
-===========================================================
 
 -->
